@@ -8,23 +8,23 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#c0c1ff',
-          container: '#313264',
+          DEFAULT: 'var(--color-primary)',
+          container: 'var(--color-primary-container)',
         },
         'on-primary': {
-          DEFAULT: '#1a1b4b',
-          container: '#e1e0ff',
+          DEFAULT: 'var(--color-on-primary)',
+          container: 'var(--color-on-primary-container)',
         },
         surface: {
-          DEFAULT: '#131315',
+          DEFAULT: 'var(--color-surface)',
           container: {
-            lowest: '#0a0a0c',
-            high: '#232326',
+            lowest: 'var(--color-surface-container-lowest)',
+            high:    'var(--color-surface-container-high)',
           },
         },
         'on-surface': {
-          DEFAULT: '#ffffff',
-          variant: '#a0a0a8',
+          DEFAULT: 'var(--color-on-surface)',
+          variant: 'var(--color-on-surface-variant)',
         },
       },
       maxWidth: {

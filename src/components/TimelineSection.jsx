@@ -189,7 +189,7 @@ export default function TimelineSection() {
         <div ref={headerRef} className="text-center mb-24">
           <span
             className="font-mono uppercase tracking-[0.28em]"
-            style={{ fontSize: '11px', fontWeight: 600, color: '#c0c1ff' }}
+            style={{ fontSize: '11px', fontWeight: 600, color: 'var(--primary)' }}
           >
             Trajectory
           </span>
@@ -214,13 +214,13 @@ export default function TimelineSection() {
           {/* Mobile left track */}
           <div
             className="md:hidden absolute left-0 top-0 bottom-0 w-px"
-            style={{ background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.08) 10%, rgba(255,255,255,0.08) 90%, transparent)' }}
+            style={{ background: 'linear-gradient(to bottom, transparent, var(--border-faint) 10%, var(--border-faint) 90%, transparent)' }}
           />
 
           {/* Desktop dim track */}
           <div
             className="hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2"
-            style={{ width: '1px', background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.08) 8%, rgba(255,255,255,0.08) 92%, transparent)' }}
+            style={{ width: '1px', background: 'linear-gradient(to bottom, transparent, var(--border-faint) 8%, var(--border-faint) 92%, transparent)' }}
           />
 
           {/* Desktop scroll-fill line */}
@@ -298,8 +298,8 @@ function YearMarker({ year }) {
           fontSize: '11px',
           letterSpacing: '0.16em',
           color: '#67e8f9',
-          background: 'rgba(8,8,18,0.88)',
-          border: '1px solid rgba(103,232,249,0.2)',
+          background: 'var(--chip-bg)',
+          border: '1px solid rgba(103,232,249,0.25)',
           backdropFilter: 'blur(12px)',
           boxShadow: '0 0 16px rgba(103,232,249,0.1)',
         }}
@@ -363,8 +363,8 @@ function TimelineItem({
         <div
           className="tl-dot w-3 h-3 rounded-full border-2"
           style={{
-            background: isActive ? dotColor : 'rgba(18,18,28,1)',
-            borderColor: isActive ? dotColor : 'rgba(255,255,255,0.18)',
+            background: isActive ? dotColor : 'var(--surface-high)',
+            borderColor: isActive ? dotColor : 'var(--border-soft)',
             boxShadow: isActive ? `0 0 10px ${dotColor}90` : 'none',
           }}
         />
@@ -385,8 +385,8 @@ function TimelineItem({
           style={{
             width: '12px',
             height: '12px',
-            background: isActive ? dotColor : 'rgba(18,18,28,1)',
-            border: `2px solid ${isActive ? dotColor : 'rgba(255,255,255,0.18)'}`,
+            background: isActive ? dotColor : 'var(--surface-high)',
+            border: `2px solid ${isActive ? dotColor : 'var(--border-soft)'}`,
             boxShadow: isActive ? `0 0 0 3px ${dotColor}25, 0 0 14px ${dotColor}70` : 'none',
             transition: 'background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease',
           }}
@@ -404,11 +404,11 @@ function TimelineItem({
         <div
           className="group relative overflow-hidden rounded-2xl p-6 flex flex-col gap-3 cursor-default"
           style={{
-            background: 'rgba(12,12,22,0.65)',
+            background: 'var(--glass-bg)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
-            border: '1px solid rgba(255,255,255,0.07)',
-            borderTop: '1px solid rgba(255,255,255,0.11)',
+            border: '1px solid var(--glass-border)',
+            borderTop: '1px solid var(--glass-border-top)',
             transition: 'border-color 0.35s ease, box-shadow 0.35s ease',
           }}
           onMouseEnter={(e) => {
@@ -461,7 +461,7 @@ function TimelineItem({
             </span>
             <span
               className="font-mono"
-              style={{ fontSize: '11px', letterSpacing: '0.05em', color: 'rgba(255,255,255,0.38)' }}
+              style={{ fontSize: '11px', letterSpacing: '0.05em', color: 'var(--on-surface-variant)' }}
             >
               {period}
             </span>
@@ -477,7 +477,7 @@ function TimelineItem({
               {roleNote && (
                 <span
                   className="ml-2 font-normal"
-                  style={{ fontSize: '13px', color: 'rgba(255,255,255,0.35)', letterSpacing: 0 }}
+                  style={{ fontSize: '13px', color: 'var(--on-surface-variant)', letterSpacing: 0 }}
                 >
                   · {roleNote}
                 </span>

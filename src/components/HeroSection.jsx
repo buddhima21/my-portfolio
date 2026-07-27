@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import ShaderBackground from './ShaderBackground';
 import { gsap, ScrollTrigger } from '../hooks/useGSAP';
+import { useTheme } from '../context/ThemeContext';
 
 // Detect mobile once at module level — avoids re-render churn
 const IS_MOBILE = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -66,6 +67,7 @@ export default function HeroSection({
 }) {
   const role = useTypewriter(ROLES);
   const heroContentRef = useRef(null);
+  const { theme } = useTheme();
 
   /* ── Stagger entrance on mount ── */
   useEffect(() => {
@@ -107,10 +109,11 @@ export default function HeroSection({
         {IS_MOBILE ? (
           <div style={{
             position: 'absolute', inset: 0,
-            background: 'radial-gradient(ellipse 80% 60% at 30% 40%, rgba(77,80,205,0.35), transparent 65%), radial-gradient(ellipse 60% 50% at 75% 25%, rgba(139,92,246,0.25), transparent 60%), #090910',
+            background: 'radial-gradient(ellipse 80% 60% at 30% 40%, rgba(77,80,205,0.28), transparent 65%), radial-gradient(ellipse 60% 50% at 75% 25%, rgba(139,92,246,0.20), transparent 60%)',
+            backgroundColor: 'var(--surface)',
           }} />
         ) : (
-          <ShaderBackground className="absolute inset-0 w-full h-full" />
+          <ShaderBackground className="absolute inset-0 w-full h-full" isLight={theme === 'light'} />
         )}
       </div>
 
@@ -120,7 +123,7 @@ export default function HeroSection({
       {/* Vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 120% 100% at 50% 50%, transparent 40%, #131315 100%)' }}
+        style={{ background: 'radial-gradient(ellipse 120% 100% at 50% 50%, transparent 40%, var(--hero-vignette) 100%)' }}
       />
 
       {/* Decorative orbs */}

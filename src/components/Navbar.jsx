@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 /**
  * Navbar — sticky top navigation bar.
@@ -28,9 +29,57 @@ function LinkedInIcon() {
   );
 }
 
+/* ─── Sun Icon ─────────────────────────────────────────────────── */
+function SunIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+/* ─── Moon Icon ────────────────────────────────────────────────── */
+function MoonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+/* ─── Theme Toggle Button ──────────────────────────────────────── */
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === 'light';
+
+  return (
+    <button
+      id="theme-toggle"
+      className="theme-toggle-btn"
+      onClick={toggleTheme}
+      aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+      title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+    >
+      <span
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: isLight ? 'rotate(0deg) scale(1)' : 'rotate(-25deg) scale(0.9)',
+          transition: 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        }}
+      >
+        {isLight ? <SunIcon /> : <MoonIcon />}
+      </span>
+    </button>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,12 +87,24 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const scrolledStyle = scrolled
+    ? {
+        backgroundColor: theme === 'light'
+          ? 'rgba(244, 244, 252, 0.88)'
+          : 'rgba(19, 19, 21, 0.80)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: `1px solid var(--navbar-scrolled-border)`,
+        boxShadow: theme === 'light'
+          ? '0 4px 24px rgba(79, 82, 209, 0.08)'
+          : '0 4px 24px rgba(0, 0, 0, 0.20)',
+      }
+    : {};
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-20 py-4 transition-all duration-500 ${scrolled
-          ? 'bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20'
-          : 'bg-transparent'
-        }`}
+      className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-20 py-4 transition-all duration-500"
+      style={scrolledStyle}
     >
       {/* Logo / Name */}
       <a
@@ -68,9 +129,12 @@ export default function Navbar() {
         ))}
       </nav>
 
-      {/* Action Group: Socials + Resume */}
-      <div className="hidden md:flex items-center gap-6">
-        <div className="flex items-center gap-4 border-r border-white/10 pr-6 mr-1">
+      {/* Action Group: Socials + Theme Toggle + Resume */}
+      <div className="hidden md:flex items-center gap-4">
+        <div
+          className="flex items-center gap-4 pr-4 mr-1"
+          style={{ borderRight: `1px solid var(--border-subtle)` }}
+        >
           <a
             href="https://github.com/Buddhima21"
             target="_blank"
@@ -89,42 +153,65 @@ export default function Navbar() {
           >
             <LinkedInIcon />
           </a>
+          {/* Theme Toggle */}
+          <ThemeToggle />
         </div>
 
         <a
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-6 py-2 border border-white/20 hover:border-white/60 hover:bg-white/5 font-mono text-label-caps text-on-surface uppercase tracking-widest transition-all duration-300"
-          style={{ fontSize: '11px', letterSpacing: '0.18em' }}
+          className="px-6 py-2 font-mono text-label-caps text-on-surface uppercase tracking-widest transition-all duration-300"
+          style={{
+            fontSize: '11px',
+            letterSpacing: '0.18em',
+            border: `1px solid var(--border-soft)`,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'var(--primary)';
+            e.currentTarget.style.background = 'var(--hero-btn-secondary-hover-bg)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'var(--border-soft)';
+            e.currentTarget.style.background = 'transparent';
+          }}
         >
           Resume
         </a>
       </div>
 
-      {/* Mobile hamburger */}
-      <button
-        id="mobile-menu-toggle"
-        className="md:hidden flex flex-col gap-1.5 p-2 text-on-surface"
-        onClick={() => setMobileOpen((v) => !v)}
-        aria-label="Toggle mobile menu"
-        aria-expanded={mobileOpen}
-      >
-        <span
-          className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`}
-        />
-        <span
-          className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}
-        />
-        <span
-          className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`}
-        />
-      </button>
+      {/* Mobile hamburger + theme toggle */}
+      <div className="md:hidden flex items-center gap-3">
+        <ThemeToggle />
+        <button
+          id="mobile-menu-toggle"
+          className="flex flex-col gap-1.5 p-2 text-on-surface"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Toggle mobile menu"
+          aria-expanded={mobileOpen}
+        >
+          <span
+            className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`}
+          />
+          <span
+            className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}
+          />
+          <span
+            className={`block w-6 h-px bg-current transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`}
+          />
+        </button>
+      </div>
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`fixed inset-x-0 top-[65px] bg-surface/95 backdrop-blur-xl border-b border-white/5 md:hidden transition-all duration-500 ${mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-x-0 top-[65px] md:hidden transition-all duration-500 ${mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
+        style={{
+          backgroundColor: theme === 'light' ? 'rgba(244,244,252,0.97)' : 'rgba(19,19,21,0.97)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          borderBottom: `1px solid var(--navbar-mobile-border)`,
+        }}
       >
         <nav className="flex flex-col p-6 gap-6">
           {NAV_LINKS.map(({ label, href }) => (
@@ -142,14 +229,17 @@ export default function Navbar() {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 px-6 py-3 border border-white/20 text-center font-mono text-label-caps text-on-surface uppercase tracking-widest"
-            style={{ fontSize: '11px' }}
+            className="mt-2 px-6 py-3 text-center font-mono text-label-caps text-on-surface uppercase tracking-widest"
+            style={{ fontSize: '11px', border: `1px solid var(--border-soft)` }}
           >
             Resume
           </a>
 
           {/* Social Icons in mobile menu */}
-          <div className="flex items-center justify-center gap-8 mt-4 pt-6 border-t border-white/5">
+          <div
+            className="flex items-center justify-center gap-8 mt-4 pt-6"
+            style={{ borderTop: `1px solid var(--border-subtle)` }}
+          >
             <a
               href="https://github.com/Buddhima21"
               target="_blank"

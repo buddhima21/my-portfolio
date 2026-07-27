@@ -88,8 +88,8 @@ export default function AboutSection({ aboutAnchorRef }) {
               borderRadius: 20,
               overflow: 'hidden',
               position: 'relative',
-              border: '1px solid rgba(192,193,255,0.18)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04)',
+              border: '1px solid var(--border-soft)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 0 1px var(--border-subtle)',
             }}>
               <img
                 src={profileImg}
@@ -106,17 +106,18 @@ export default function AboutSection({ aboutAnchorRef }) {
               />
               <div style={{
                 position: 'absolute', inset: 0,
-                background: 'linear-gradient(to top, rgba(10,10,18,0.65) 0%, transparent 55%)',
+                background: 'linear-gradient(to top, var(--chip-bg) 0%, transparent 55%)',
+                opacity: 0.7,
               }} />
               <div style={{
                 position: 'absolute', bottom: 14, left: 14,
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '5px 12px', borderRadius: 100,
-                background: 'rgba(10,10,18,0.88)',
+                background: 'var(--chip-bg)',
                 border: '1px solid rgba(74,222,128,0.3)',
                 backdropFilter: 'blur(14px)',
                 fontSize: 11, fontWeight: 500,
-                color: 'rgba(255,255,255,0.85)',
+                color: 'var(--chip-text)',
                 whiteSpace: 'nowrap',
               }}>
                 <span style={{
@@ -167,9 +168,9 @@ export default function AboutSection({ aboutAnchorRef }) {
           </div>
         </div>
 
-        <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)' }} />
+        <div style={{ height: '1px', background: 'var(--border-subtle)' }} />
 
-        <div ref={colsRef} className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-white/[0.06]">
+        <div ref={colsRef} className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0" style={{ '--tw-divide-color': 'var(--border-subtle)' }}>
 
           <div className="md:pr-14">
             <p className="font-mono uppercase tracking-widest mb-6" style={{ fontSize: '10px', fontWeight: 600, color: '#c0c1ff' }}>

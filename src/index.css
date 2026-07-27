@@ -2,7 +2,224 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Reset & Typography ─────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — Dark (default) & Light themes
+═══════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  /* ── Tailwind token bridges ── */
+  --color-primary:                  #c0c1ff;
+  --color-primary-container:        #313264;
+  --color-on-primary:               #1a1b4b;
+  --color-on-primary-container:     #e1e0ff;
+  --color-surface:                  #131315;
+  --color-surface-container-lowest: #0a0a0c;
+  --color-surface-container-high:   #232326;
+  --color-on-surface:               #ffffff;
+  --color-on-surface-variant:       #a0a0a8;
+
+  /* ── Semantic aliases ── */
+  --surface:                 #131315;
+  --surface-low:             #0a0a0c;
+  --surface-high:            #232326;
+  --on-surface:              #ffffff;
+  --on-surface-variant:      #a0a0a8;
+  --primary:                 #c0c1ff;
+  --primary-dim:             #a78bfa;
+  --primary-container:       #313264;
+
+  /* ── Glass / borders ── */
+  --glass-bg:                rgba(24, 24, 27, 0.45);
+  --glass-border:            rgba(255, 255, 255, 0.06);
+  --glass-border-top:        rgba(255, 255, 255, 0.14);
+  --border-subtle:           rgba(255, 255, 255, 0.06);
+  --border-faint:            rgba(255, 255, 255, 0.10);
+  --border-soft:             rgba(255, 255, 255, 0.14);
+
+  /* ── Hero ── */
+  --hero-gradient-start:     rgba(192, 193, 255, 0.06);
+  --hero-orb-opacity:        0.18;
+  --hero-vignette:           #131315;
+  --hero-badge-bg:           rgba(192, 193, 255, 0.07);
+  --hero-badge-border:       rgba(192, 193, 255, 0.18);
+  --hero-badge-text:         rgba(192, 193, 255, 0.85);
+  --hero-eyebrow-color:      rgba(192, 193, 255, 0.65);
+  --hero-scroll-line:        rgba(255, 255, 255, 0.3);
+  --hero-btn-secondary-border: rgba(255, 255, 255, 0.14);
+  --hero-btn-secondary-text:   rgba(255, 255, 255, 0.8);
+  --hero-btn-secondary-hover-bg: rgba(192, 193, 255, 0.07);
+  --hero-social-color:       rgba(255, 255, 255, 0.45);
+  --hero-social-hover:       #c0c1ff;
+  --hero-social-hover-bg:    rgba(192, 193, 255, 0.06);
+  --hero-social-hover-border: rgba(192, 193, 255, 0.2);
+
+  /* ── Section separators ── */
+  --sep-mid:                 rgba(192, 193, 255, 0.18);
+  --sep-center:              rgba(103, 232, 249, 0.22);
+  --sep-glow:                rgba(99, 102, 241, 0.07);
+
+  /* ── Nav link underline ── */
+  --nav-link-line:           #c0c1ff;
+
+  /* ── Contact reach cards ── */
+  --reach-card-bg:           rgba(255, 255, 255, 0.03);
+  --reach-card-border:       rgba(255, 255, 255, 0.07);
+  --reach-card-border-top:   rgba(255, 255, 255, 0.12);
+  --reach-card-hover-bg:     rgba(255, 255, 255, 0.065);
+  --reach-card-hover-border: rgba(255, 255, 255, 0.15);
+  --reach-card-hover-shadow: rgba(0, 0, 0, 0.35);
+  --reach-label:             rgba(255, 255, 255, 0.88);
+  --reach-value:             rgba(255, 255, 255, 0.4);
+  --reach-arrow:             rgba(255, 255, 255, 0.2);
+  --reach-arrow-hover:       rgba(255, 255, 255, 0.6);
+
+  /* ── Profile card chip ── */
+  --chip-bg:                 rgba(10, 10, 18, 0.88);
+  --chip-text:               rgba(255, 255, 255, 0.85);
+
+  /* ── Navbar scrolled ── */
+  --navbar-scrolled-border:  rgba(255, 255, 255, 0.05);
+  --navbar-mobile-border:    rgba(255, 255, 255, 0.05);
+
+  /* ── Footer border ── */
+  --footer-border:           rgba(255, 255, 255, 0.05);
+
+  /* ── Preloader ── */
+  --preloader-bg:            #080810;
+  --preloader-tagline:       rgba(255, 255, 255, 0.3);
+  --preloader-track:         rgba(255, 255, 255, 0.07);
+  --preloader-percent:       rgba(255, 255, 255, 0.2);
+
+  /* ── Tech card ── */
+  --tech-card-bg:            rgba(255, 255, 255, 0.02);
+  --tech-card-border:        rgba(255, 255, 255, 0.06);
+  --tech-card-hover-bg:      rgba(255, 255, 255, 0.06);
+  --tech-card-hover-border:  rgba(255, 255, 255, 0.15);
+  --tech-text:               rgba(255, 255, 255, 0.5);
+  --tech-text-hover:         rgba(255, 255, 255, 0.9);
+  --tech-heading:            #ffffff;
+  --tech-desc:               rgba(255, 255, 255, 0.4);
+
+  /* ── Glass card glow ── */
+  --glass-glow:              rgba(192, 193, 255, 0.06);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LIGHT THEME OVERRIDES
+───────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  /* ── Tailwind token bridges ── */
+  --color-primary:                  #4f52d1;
+  --color-primary-container:        #d6d7ff;
+  --color-on-primary:               #ffffff;
+  --color-on-primary-container:     #070761;
+  --color-surface:                  #f4f4fc;
+  --color-surface-container-lowest: #eaeaf5;
+  --color-surface-container-high:   #e2e2ef;
+  --color-on-surface:               #0d0d1a;
+  --color-on-surface-variant:       #4a4a68;
+
+  /* ── Semantic aliases ── */
+  --surface:                 #f4f4fc;
+  --surface-low:             #eaeaf5;
+  --surface-high:            #e2e2ef;
+  --on-surface:              #0d0d1a;
+  --on-surface-variant:      #4a4a68;
+  --primary:                 #4f52d1;
+  --primary-dim:             #7c5cf6;
+  --primary-container:       #d6d7ff;
+
+  /* ── Glass / borders ── */
+  --glass-bg:                rgba(255, 255, 255, 0.62);
+  --glass-border:            rgba(80, 80, 140, 0.12);
+  --glass-border-top:        rgba(80, 80, 140, 0.24);
+  --border-subtle:           rgba(80, 80, 140, 0.10);
+  --border-faint:            rgba(80, 80, 140, 0.14);
+  --border-soft:             rgba(80, 80, 140, 0.22);
+
+  /* ── Hero ── */
+  --hero-gradient-start:     rgba(79, 82, 209, 0.06);
+  --hero-orb-opacity:        0.10;
+  --hero-vignette:           #f4f4fc;
+  --hero-badge-bg:           rgba(79, 82, 209, 0.06);
+  --hero-badge-border:       rgba(79, 82, 209, 0.22);
+  --hero-badge-text:         rgba(79, 82, 209, 0.9);
+  --hero-eyebrow-color:      rgba(79, 82, 209, 0.65);
+  --hero-scroll-line:        rgba(13, 13, 26, 0.25);
+  --hero-btn-secondary-border: rgba(13, 13, 26, 0.20);
+  --hero-btn-secondary-text:   rgba(13, 13, 26, 0.75);
+  --hero-btn-secondary-hover-bg: rgba(79, 82, 209, 0.07);
+  --hero-social-color:       rgba(13, 13, 26, 0.45);
+  --hero-social-hover:       #4f52d1;
+  --hero-social-hover-bg:    rgba(79, 82, 209, 0.07);
+  --hero-social-hover-border: rgba(79, 82, 209, 0.22);
+
+  /* ── Section separators ── */
+  --sep-mid:                 rgba(79, 82, 209, 0.20);
+  --sep-center:              rgba(6, 182, 212, 0.22);
+  --sep-glow:                rgba(79, 82, 209, 0.06);
+
+  /* ── Nav link underline ── */
+  --nav-link-line:           #4f52d1;
+
+  /* ── Contact reach cards ── */
+  --reach-card-bg:           rgba(79, 82, 209, 0.04);
+  --reach-card-border:       rgba(79, 82, 209, 0.12);
+  --reach-card-border-top:   rgba(79, 82, 209, 0.22);
+  --reach-card-hover-bg:     rgba(79, 82, 209, 0.09);
+  --reach-card-hover-border: rgba(79, 82, 209, 0.28);
+  --reach-card-hover-shadow: rgba(79, 82, 209, 0.12);
+  --reach-label:             rgba(13, 13, 26, 0.88);
+  --reach-value:             rgba(13, 13, 26, 0.45);
+  --reach-arrow:             rgba(13, 13, 26, 0.25);
+  --reach-arrow-hover:       rgba(13, 13, 26, 0.65);
+
+  /* ── Profile card chip ── */
+  --chip-bg:                 rgba(244, 244, 252, 0.90);
+  --chip-text:               rgba(13, 13, 26, 0.85);
+
+  /* ── Navbar scrolled ── */
+  --navbar-scrolled-border:  rgba(79, 82, 209, 0.10);
+  --navbar-mobile-border:    rgba(79, 82, 209, 0.10);
+
+  /* ── Footer border ── */
+  --footer-border:           rgba(79, 82, 209, 0.10);
+
+  /* ── Preloader ── */
+  --preloader-bg:            #f4f4fc;
+  --preloader-tagline:       rgba(13, 13, 26, 0.35);
+  --preloader-track:         rgba(79, 82, 209, 0.10);
+  --preloader-percent:       rgba(13, 13, 26, 0.25);
+
+  /* ── Tech card ── */
+  --tech-card-bg:            rgba(255, 255, 255, 0.70);
+  --tech-card-border:        rgba(80, 80, 140, 0.14);
+  --tech-card-hover-bg:      rgba(255, 255, 255, 0.95);
+  --tech-card-hover-border:  rgba(79, 82, 209, 0.30);
+  --tech-text:               rgba(13, 13, 26, 0.50);
+  --tech-text-hover:         rgba(13, 13, 26, 0.90);
+  --tech-heading:            #0d0d1a;
+  --tech-desc:               rgba(13, 13, 26, 0.45);
+
+  /* ── Glass card glow ── */
+  --glass-glow:              rgba(79, 82, 209, 0.06);
+}
+
+/* ─── Body transition ─────────────────────────────────────────── */
+/* Smooth color transitions when theme switches */
+body,
+.glass-card,
+.contact-reach-card,
+header,
+footer {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* ─── Base Reset & Typography ─────────────────────────────────── */
 @layer base {
 
   *,
@@ -26,8 +243,7 @@
     font-family: 'Sora', sans-serif;
   }
 
-  /* Fraunces variable font — when font-display is applied, enable full
-     optical-size + weight range so wght 900 renders dramatically bolder */
+  /* Fraunces variable font */
   .font-display {
     font-family: 'Fraunces', serif;
     font-optical-sizing: auto;
@@ -39,7 +255,7 @@
   }
 }
 
-/* ─── Material Symbols ─────────────────────────────────────── */
+/* ─── Material Symbols ─────────────────────────────────────────── */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   display: inline-block;
@@ -49,15 +265,11 @@
 }
 
 /* ─── GSAP Scroll Reveal ────────────────────────────── */
-/* Elements animated by GSAP — initial hidden states set via JS */
-/* The old CSS-based .reveal/.reveal.active system has been retired. */
-/* GSAP will-change hints for GPU-composited animations */
 .gsap-parallax    { will-change: transform; }
 .gsap-split-char  { display: inline-block; will-change: transform, opacity; }
 .gsap-fade-up     { will-change: transform, opacity; }
 
 /* ─── Section Separators ──────────────────────────── */
-/* Thin glowing hairline at the top of each non-hero section */
 .section-sep {
   position: relative;
 }
@@ -72,15 +284,15 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(192, 193, 255, 0.18) 25%,
-    rgba(103, 232, 249, 0.22) 50%,
-    rgba(192, 193, 255, 0.18) 75%,
+    var(--sep-mid) 25%,
+    var(--sep-center) 50%,
+    var(--sep-mid) 75%,
     transparent 100%
   );
   pointer-events: none;
   z-index: 10;
+  transition: background 0.35s ease;
 }
-/* Soft ambient glow just below the hairline */
 .section-sep::after {
   content: '';
   position: absolute;
@@ -91,25 +303,26 @@
   height: 80px;
   background: radial-gradient(
     ellipse 60% 100% at 50% 0%,
-    rgba(99, 102, 241, 0.07) 0%,
+    var(--sep-glow) 0%,
     transparent 100%
   );
   pointer-events: none;
   z-index: 9;
+  transition: background 0.35s ease;
 }
 
-/* GSAP entrance: sections start invisible, JS animates them in */
+/* GSAP entrance */
 .section-enter {
   will-change: transform, opacity;
 }
 
 /* ─── Glass Card ───────────────────────────────────────────── */
 .glass-card {
-  background: rgba(24, 24, 27, 0.45);
+  background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid var(--glass-border-top);
   position: relative;
   overflow: hidden;
 }
@@ -118,7 +331,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(192, 193, 255, 0.06), transparent 40%);
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glass-glow), transparent 40%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -131,15 +344,11 @@
 
 /* ─── Project Card Shimmer ──────────────────────────────────── */
 @keyframes shimmerSweep {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
+  from { background-position: 100% 0; }
+  to   { background-position: -100% 0; }
 }
 
-/* ─── Project Modal — two-panel layout on desktop ───────────── */
+/* ─── Project Modal ───────────────────────────────────────── */
 @media (min-width: 768px) {
   .md-panel-grid {
     grid-template-columns: 1fr 1fr !important;
@@ -147,7 +356,7 @@
   }
 }
 
-/* ─── Fade-up keyframe for modal tab content ────────────────── */
+/* ─── Fade-up keyframe for modal tab content ─────────────── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -165,7 +374,7 @@
   left: 0;
   width: 0;
   height: 1px;
-  background: #c0c1ff;
+  background: var(--nav-link-line);
   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -174,34 +383,17 @@
 }
 
 /* ─── Stagger delays ───────────────────────────────────────── */
-.delay-100 {
-  transition-delay: 100ms;
-}
-
-.delay-200 {
-  transition-delay: 200ms;
-}
-
-.delay-300 {
-  transition-delay: 300ms;
-}
-
-.delay-400 {
-  transition-delay: 400ms;
-}
-
-.delay-500 {
-  transition-delay: 500ms;
-}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
 
 /* ─── Timeline ─────────────────────────────────────────────── */
-
-/* Timeline dot — colours are set via inline styles per item */
 .tl-dot {
   transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Ripple ring — sonar burst on dot activation */
 .tl-ripple {
   pointer-events: none;
   opacity: 0;
@@ -215,24 +407,11 @@
 }
 
 @keyframes rippleBurst {
-  0%   {
-    transform: scale(0.8);
-    opacity: 0.9;
-    border-color: rgba(103,232,249,0.8);
-  }
-  40%  {
-    transform: scale(2.2);
-    opacity: 0.5;
-    border-color: rgba(103,232,249,0.3);
-  }
-  100% {
-    transform: scale(3.8);
-    opacity: 0;
-    border-color: rgba(103,232,249,0);
-  }
+  0%   { transform: scale(0.8); opacity: 0.9; border-color: rgba(103,232,249,0.8); }
+  40%  { transform: scale(2.2); opacity: 0.5; border-color: rgba(103,232,249,0.3); }
+  100% { transform: scale(3.8); opacity: 0; border-color: rgba(103,232,249,0); }
 }
 
-/* Year marker fade in */
 .tl-year-marker {
   animation: fadeInScale 0.5s cubic-bezier(0.16,1,0.3,1) both;
 }
@@ -255,9 +434,9 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-top-color: rgba(255,255,255,0.12);
+  background: var(--reach-card-bg);
+  border: 1px solid var(--reach-card-border);
+  border-top-color: var(--reach-card-border-top);
   text-decoration: none;
   color: inherit;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
@@ -266,10 +445,10 @@
 }
 
 .contact-reach-card:hover {
-  background: rgba(255,255,255,0.065);
-  border-color: rgba(255,255,255,0.15);
+  background: var(--reach-card-hover-bg);
+  border-color: var(--reach-card-hover-border);
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  box-shadow: 0 8px 28px var(--reach-card-hover-shadow);
 }
 
 .contact-reach-icon {
@@ -294,14 +473,14 @@
   font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255,255,255,0.88);
+  color: var(--reach-label);
   letter-spacing: -0.01em;
 }
 
 .contact-reach-value {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 12px;
-  color: rgba(255,255,255,0.4);
+  color: var(--reach-value);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -309,13 +488,13 @@
 
 .contact-reach-arrow {
   font-size: 16px;
-  color: rgba(255,255,255,0.2);
+  color: var(--reach-arrow);
   flex-shrink: 0;
   transition: color 0.2s, transform 0.2s;
 }
 
 .contact-reach-card:hover .contact-reach-arrow {
-  color: rgba(255,255,255,0.6);
+  color: var(--reach-arrow-hover);
   transform: translate(2px,-2px);
 }
 
@@ -325,7 +504,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 .hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(192, 193, 255, 0.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, var(--hero-gradient-start) 0%, transparent 70%);
 }
 
 /* Gradient name text */
@@ -337,13 +516,20 @@
   display: inline;
 }
 
+[data-theme="light"] .hero-gradient-text {
+  background: linear-gradient(135deg, #4f52d1 0%, #7c5cf6 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Decorative orbs */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
   pointer-events: none;
-  opacity: 0.18;
+  opacity: var(--hero-orb-opacity);
   animation: orbDrift 12s ease-in-out infinite alternate;
 }
 
@@ -367,13 +553,8 @@
 }
 
 @keyframes orbDrift {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(30px, -30px) scale(1.08);
-  }
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, -30px) scale(1.08); }
 }
 
 /* Availability badge */
@@ -383,12 +564,12 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 100px;
-  background: rgba(192, 193, 255, 0.07);
-  border: 1px solid rgba(192, 193, 255, 0.18);
+  background: var(--hero-badge-bg);
+  border: 1px solid var(--hero-badge-border);
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(192, 193, 255, 0.85);
+  color: var(--hero-badge-text);
   letter-spacing: 0.03em;
   backdrop-filter: blur(8px);
 }
@@ -403,20 +584,12 @@
 }
 
 @keyframes badgePulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
-  }
-
-  70% {
-    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-  }
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
-/* Eyebrow label above headline */
+/* Eyebrow label */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -426,14 +599,14 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: rgba(192, 193, 255, 0.65);
+  color: var(--hero-eyebrow-color);
 }
 
 .hero-eyebrow-line {
   display: inline-block;
   width: 32px;
   height: 1px;
-  background: linear-gradient(90deg, #c0c1ff, transparent);
+  background: linear-gradient(90deg, var(--primary), transparent);
   border-radius: 1px;
 }
 
@@ -448,6 +621,13 @@
   letter-spacing: 0.01em;
 }
 
+[data-theme="light"] .hero-typewriter {
+  background: linear-gradient(90deg, #4f52d1, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .hero-cursor {
   display: inline-block;
   margin-left: 2px;
@@ -455,16 +635,13 @@
   animation: cursorBlink 0.75s step-end infinite;
 }
 
+[data-theme="light"] .hero-cursor {
+  -webkit-text-fill-color: #7c5cf6;
+}
+
 @keyframes cursorBlink {
-
-  from,
-  to {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
+  from, to { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
 /* CTA Buttons */
@@ -496,8 +673,8 @@
 .hero-btn-secondary {
   display: inline-block;
   padding: 14px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--hero-btn-secondary-border);
+  color: var(--hero-btn-secondary-text);
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 11px;
   font-weight: 600;
@@ -509,9 +686,9 @@
 }
 
 .hero-btn-secondary:hover {
-  border-color: rgba(192, 193, 255, 0.45);
-  background: rgba(192, 193, 255, 0.07);
-  color: #fff;
+  border-color: var(--primary);
+  background: var(--hero-btn-secondary-hover-bg);
+  color: var(--on-surface);
   transform: translateY(-2px);
 }
 
@@ -523,7 +700,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--hero-social-color);
   padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid transparent;
@@ -531,9 +708,9 @@
 }
 
 .hero-social-link:hover {
-  color: #c0c1ff;
-  border-color: rgba(192, 193, 255, 0.2);
-  background: rgba(192, 193, 255, 0.06);
+  color: var(--hero-social-hover);
+  border-color: var(--hero-social-hover-border);
+  background: var(--hero-social-hover-bg);
   transform: translateY(-2px);
 }
 
@@ -541,41 +718,32 @@
 .hero-scroll-line {
   width: 1px;
   height: 36px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3));
+  background: linear-gradient(to bottom, transparent, var(--hero-scroll-line));
   animation: scrollPulse 2s ease-in-out infinite;
 }
 
 @keyframes scrollPulse {
-
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scaleY(0.85);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scaleY(1.1);
-  }
+  0%, 100% { opacity: 0.3; transform: scaleY(0.85); }
+  50%       { opacity: 1; transform: scaleY(1.1); }
 }
 
-/* Open-to-Work status chip (shared by hero badge + card chip) */
+/* Open-to-Work status chip */
 .profile-status-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 6px 14px;
   border-radius: 100px;
-  background: rgba(10, 10, 18, 0.88);
+  background: var(--chip-bg);
   border: 1px solid rgba(74, 222, 128, 0.3);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--chip-text);
   white-space: nowrap;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .profile-status-dot {
@@ -588,15 +756,106 @@
 }
 
 @keyframes statusPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
-  }
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
 
-  70% {
-    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
-  }
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE — Residual overrides for components that still
+   have a few hardcoded dark values not reachable via inline style.
+═══════════════════════════════════════════════════════════════ */
 
-  100% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-  }
-}
+/* ── Contact: gradient "Together" heading — darken for contrast ── */
+[data-theme="light"] section#contact h2 span[style*="linear-gradient"] {
+  background: linear-gradient(135deg, #4f52d1 0%, #7c5cf6 50%, #0891b2 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ── Contact: globe loading placeholder text ── */
+[data-theme="light"] section#contact span[style*="rgba(255,255,255,0.2)"] {
+  color: var(--on-surface-variant) !important;
+}
+
+/* ── AboutSection: column dividers (divide-x Tailwind class fallback) ── */
+[data-theme="light"] #about [class*="divide-x"] > * + * {
+  border-left-color: var(--border-subtle) !important;
+}
+
+/* ── Timeline: bg-surface-container-lowest maps to CSS var ── */
+[data-theme="light"] section#timeline {
+  background-color: var(--surface-low) !important;
+}
+
+/* ── Contact: Gradient heading text fix ── */
+[data-theme="light"] section#contact .font-heading span {
+  background: linear-gradient(135deg, #4f52d1 0%, #7c5cf6 50%, #0891b2 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Section headings hardcoded to text-white (TechStack, Timeline header) */
+[data-theme="light"] .text-white {
+  color: var(--on-surface) !important;
+}
+
+[data-theme="light"] .text-white\/40,
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/60 {
+  color: var(--on-surface-variant) !important;
+}
+
+/* ── Projects Section glass cards — text visibility ── */
+[data-theme="light"] section#projects .glass-card {
+  color: var(--on-surface);
+}
+
+/* ── Contact form inputs (belt-and-suspenders for inline style specificity) ── */
+[data-theme="light"] #contact-form input,
+[data-theme="light"] #contact-form textarea {
+  background: rgba(79, 82, 209, 0.04) !important;
+  color: var(--on-surface) !important;
+}
+
+[data-theme="light"] #contact-form input::placeholder,
+[data-theme="light"] #contact-form textarea::placeholder {
+  color: var(--on-surface-variant) !important;
+  opacity: 0.65;
+}
+
+/* ─── Theme Toggle Button ──────────────────────────────────────── */
+.theme-toggle-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-top);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--reach-card-hover-bg);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
+  color: var(--primary);
+}
+
+.theme-toggle-btn svg {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.93);
+}

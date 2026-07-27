@@ -166,14 +166,14 @@ function SocialCard({ card, index, visible }) {
         borderRadius: 16,
         textDecoration: 'none',
         color: 'inherit',
-        background: hovered ? card.bg : 'rgba(255,255,255,0.025)',
-        border: `1px solid ${hovered ? card.border : 'rgba(255,255,255,0.06)'}`,
-        borderTopColor: hovered ? card.border : 'rgba(255,255,255,0.10)',
+        background: hovered ? card.bg : 'var(--reach-card-bg)',
+        border: `1px solid ${hovered ? card.border : 'var(--glass-border)'}`,
+        borderTopColor: hovered ? card.border : 'var(--glass-border-top)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         boxShadow: hovered
           ? `0 8px 32px ${card.glow}, 0 0 0 1px ${card.border}`
-          : '0 2px 12px rgba(0,0,0,0.18)',
+          : '0 2px 12px var(--shadow-sm)',
         transform: hovered
           ? 'translateY(-3px)'
           : visible
@@ -205,7 +205,7 @@ function SocialCard({ card, index, visible }) {
         <div style={{
           fontSize: 13,
           fontWeight: 600,
-          color: 'rgba(255,255,255,0.9)',
+          color: 'var(--on-surface)',
           letterSpacing: '-0.01em',
           marginBottom: 3,
         }}>
@@ -213,7 +213,7 @@ function SocialCard({ card, index, visible }) {
         </div>
         <div style={{
           fontSize: 12,
-          color: 'rgba(255,255,255,0.38)',
+          color: 'var(--on-surface-variant)',
           fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -226,7 +226,7 @@ function SocialCard({ card, index, visible }) {
       {/* Arrow */}
       <div style={{
         fontSize: 18,
-        color: hovered ? card.color : 'rgba(255,255,255,0.18)',
+        color: hovered ? card.color : 'var(--on-surface-variant)',
         flexShrink: 0,
         transition: 'color 0.2s ease, transform 0.2s ease',
         transform: hovered ? 'translate(2px, -2px)' : 'none',
@@ -303,22 +303,22 @@ export default function ContactSection() {
   /* ── Shared input / label styles ── */
   const inputStyle = (name) => ({
     width: '100%',
-    background: focused === name ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.02)',
+    background: focused === name ? 'var(--reach-card-hover-bg)' : 'var(--reach-card-bg)',
     border: errors[name]
       ? '1px solid rgba(248,113,113,0.55)'
       : focused === name
-        ? '1px solid rgba(192,193,255,0.4)'
-        : '1px solid rgba(255,255,255,0.07)',
+        ? `1px solid var(--primary)`
+        : '1px solid var(--glass-border-top)',
     borderRadius: 12,
     padding: '13px 15px',
     fontSize: 14,
     fontFamily: "'Inter', sans-serif",
-    color: 'rgba(255,255,255,0.88)',
+    color: 'var(--on-surface)',
     outline: 'none',
     resize: 'none',
     transition: 'border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease',
     boxShadow: focused === name && !errors[name]
-      ? '0 0 0 3px rgba(192,193,255,0.08)'
+      ? '0 0 0 3px rgba(79,82,209,0.10)'
       : errors[name]
         ? '0 0 0 3px rgba(248,113,113,0.08)'
         : 'none',
@@ -333,8 +333,8 @@ export default function ContactSection() {
     color: errors[name]
       ? 'rgba(248,113,113,0.9)'
       : focused === name
-        ? '#c0c1ff'
-        : 'rgba(255,255,255,0.4)',
+        ? 'var(--primary)'
+        : 'var(--on-surface-variant)',
     marginBottom: 7,
     transition: 'color 0.2s ease',
   });
@@ -370,10 +370,10 @@ export default function ContactSection() {
             display: 'inline-flex', alignItems: 'center', gap: 7,
             padding: '5px 15px',
             borderRadius: 100,
-            background: 'rgba(192,193,255,0.07)',
-            border: '1px solid rgba(192,193,255,0.14)',
+            background: 'var(--hero-badge-bg)',
+            border: '1px solid var(--hero-badge-border)',
             fontSize: 11, fontWeight: 700, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: '#c0c1ff',
+            textTransform: 'uppercase', color: 'var(--primary)',
             marginBottom: 22,
           }}>
             <LocationIcon size={12} />
@@ -387,7 +387,7 @@ export default function ContactSection() {
               fontWeight: 800,
               letterSpacing: '-0.03em',
               lineHeight: 1.1,
-              color: 'rgba(255,255,255,0.95)',
+              color: 'var(--on-surface)',
               margin: '0 0 18px',
             }}
           >
@@ -404,7 +404,7 @@ export default function ContactSection() {
 
           <p style={{
             fontSize: 16,
-            color: 'rgba(255,255,255,0.46)',
+            color: 'var(--on-surface-variant)',
             maxWidth: 480,
             margin: '0 auto',
             lineHeight: 1.75,
@@ -424,9 +424,9 @@ export default function ContactSection() {
 
           {/* ════════ LEFT — Contact Form ════════ */}
           <div style={{
-            background: 'rgba(255,255,255,0.025)',
-            border: '1px solid rgba(255,255,255,0.07)',
-            borderTopColor: 'rgba(255,255,255,0.12)',
+            background: 'var(--glass-bg)',
+            border: '1px solid var(--glass-border)',
+            borderTopColor: 'var(--glass-border-top)',
             borderRadius: 24,
             padding: '36px 32px',
             backdropFilter: 'blur(20px)',
@@ -438,14 +438,14 @@ export default function ContactSection() {
             <h3 style={{
               fontFamily: "'Sora', sans-serif",
               fontSize: 18, fontWeight: 700,
-              color: 'rgba(255,255,255,0.92)',
+              color: 'var(--on-surface)',
               letterSpacing: '-0.02em',
               margin: '0 0 6px',
             }}>
               Send a Message
             </h3>
             <p style={{
-              fontSize: 13, color: 'rgba(255,255,255,0.35)',
+              fontSize: 13, color: 'var(--on-surface-variant)',
               margin: '0 0 28px', lineHeight: 1.55,
             }}>
               Please contact me directly at{' '}
@@ -454,18 +454,18 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  color: '#c0c1ff',
+                  color: 'var(--primary)',
                   textDecoration: 'none',
-                  borderBottom: '1px solid rgba(192,193,255,0.4)',
+                  borderBottom: '1px solid var(--primary)',
                   transition: 'color 0.2s ease, border-color 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = '#fff';
-                  e.currentTarget.style.borderBottomColor = '#fff';
+                  e.currentTarget.style.color = 'var(--on-surface)';
+                  e.currentTarget.style.borderBottomColor = 'var(--on-surface)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.color = '#c0c1ff';
-                  e.currentTarget.style.borderBottomColor = 'rgba(192,193,255,0.4)';
+                  e.currentTarget.style.color = 'var(--primary)';
+                  e.currentTarget.style.borderBottomColor = 'var(--primary)';
                 }}
               >
                 {EMAIL}
@@ -486,7 +486,7 @@ export default function ContactSection() {
                   <CheckIcon size={40} />
                 </div>
                 <h4 style={{ fontSize: 18, color: '#4ade80', marginBottom: 8, fontWeight: 700 }}>Message sent!</h4>
-                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 14, lineHeight: 1.5 }}>
+                <p style={{ color: 'var(--on-surface-variant)', fontSize: 14, lineHeight: 1.5 }}>
                   I'll get back to you within 24 hours.
                 </p>
               </div>

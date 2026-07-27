@@ -12,12 +12,14 @@ import Preloader            from "./components/Preloader";
 import LineSidebar          from "./components/LineSidebar";
 import FloatingProfileCard  from "./components/FloatingProfileCard";
 import ClickSpark           from "./components/ClickSpark";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 
 // Heavy sections — loaded on demand (code-split chunks)
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const ContactSection  = lazy(() => import("./components/ContactSection"));
 
-export default function App() {
+function AppInner() {
+  const { theme } = useTheme();
   const [loaded, setLoaded] = useState(false);
   const [activeSection, setActiveSection] = useState(0);
 
@@ -112,7 +114,7 @@ export default function App() {
 
   return (
     <ClickSpark
-      sparkColor="#c0c1ff"
+      sparkColor={theme === 'light' ? '#4f52d1' : '#c0c1ff'}
       sparkSize={10}
       sparkRadius={20}
       sparkCount={8}
@@ -193,5 +195,13 @@ export default function App() {
 
 
     </ClickSpark>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppInner />
+    </ThemeProvider>
   );
 }

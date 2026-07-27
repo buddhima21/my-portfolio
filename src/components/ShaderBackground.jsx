@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 /* ─────────────────────────────────────────────────────────────
    WebGL shader background — slow drifting aurora gradient
@@ -14,7 +14,7 @@ const VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-const FRAGMENT_SHADER = /* glsl */ `
+const FRAGMENT_SHADER_DARK = /* glsl */ `
   precision highp float;
   uniform float u_time;
   uniform vec2  u_resolution;
@@ -53,6 +53,47 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+const FRAGMENT_SHADER_LIGHT = /* glsl */ `
+  precision highp float;
+  uniform float u_time;
+  uniform vec2  u_resolution;
+  uniform vec2  u_mouse;
+  varying vec2  v_texCoord;
+
+  void main() {
+    vec2 uv = v_texCoord;
+
+    float noise1 = sin(uv.x * 2.0 + u_time * 0.18) * 0.5 + 0.5;
+    float noise2 = cos(uv.y * 1.5 - u_time * 0.09) * 0.5 + 0.5;
+
+    // Light lavender-white base
+    vec3 color1 = vec3(0.940, 0.940, 0.984);
+    vec3 color2 = vec3(0.918, 0.918, 0.965);
+    // Soft indigo / violet accents
+    vec3 accent1 = vec3(0.45, 0.48, 0.92);
+    vec3 accent2 = vec3(0.58, 0.38, 0.88);
+
+    vec3 base = mix(color1, color2, noise1 * noise2);
+
+    float g1 = smoothstep(0.42, 0.0,
+      length(uv - vec2(0.5 + sin(u_time * 0.28) * 0.18,
+                       0.5 + cos(u_time * 0.19) * 0.18)));
+    base = mix(base, accent1, g1 * 0.048);
+
+    float g2 = smoothstep(0.52, 0.0,
+      length(uv - vec2(0.78 + cos(u_time * 0.37) * 0.26,
+                       0.22 + sin(u_time * 0.45) * 0.26)));
+    base = mix(base, accent2, g2 * 0.038);
+
+    // subtle mouse interaction
+    vec2 mouse = u_mouse / u_resolution;
+    float mg = smoothstep(0.35, 0.0, length(uv - mouse));
+    base = mix(base, accent1, mg * 0.028);
+
+    gl_FragColor = vec4(base, 1.0);
+  }
+`;
+
 function createShader(gl, type, src) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, src);
@@ -60,7 +101,7 @@ function createShader(gl, type, src) {
   return shader;
 }
 
-function useWebGLShader(canvasRef) {
+function useWebGLShader(canvasRef, isLight) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -83,6 +124,7 @@ function useWebGLShader(canvasRef) {
     syncSize();
 
     // Compile & link
+    const FRAGMENT_SHADER = isLight ? FRAGMENT_SHADER_LIGHT : FRAGMENT_SHADER_DARK;
     const prog = gl.createProgram();
     gl.attachShader(prog, createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER));
     gl.attachShader(prog, createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER));
@@ -133,12 +175,12 @@ function useWebGLShader(canvasRef) {
       ro.disconnect();
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, [canvasRef]);
+  }, [canvasRef, isLight]);
 }
 
-export default function ShaderBackground({ className = '' }) {
+export default function ShaderBackground({ className = '', isLight = false }) {
   const canvasRef = useRef(null);
-  useWebGLShader(canvasRef);
+  useWebGLShader(canvasRef, isLight);
 
   return (
     <canvas

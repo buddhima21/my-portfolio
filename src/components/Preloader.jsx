@@ -65,7 +65,7 @@ export default function Preloader({ onComplete }) {
             position: "fixed",
             inset: 0,
             zIndex: 99999,
-            background: "#080810",
+            background: "var(--preloader-bg)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -129,7 +129,7 @@ export default function Preloader({ onComplete }) {
               fontSize: "11px",
               letterSpacing: "0.32em",
               textTransform: "uppercase",
-              color: "rgba(255,255,255,0.3)",
+              color: "var(--preloader-tagline)",
               position: "relative",
               zIndex: 1,
               marginTop: "-28px",
@@ -153,7 +153,7 @@ export default function Preloader({ onComplete }) {
             <div
               style={{
                 height: "1px",
-                background: "rgba(255,255,255,0.07)",
+                background: "var(--preloader-track)",
                 borderRadius: "1px",
                 overflow: "hidden",
               }}
@@ -180,7 +180,7 @@ export default function Preloader({ onComplete }) {
                 top: "8px",
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: "10px",
-                color: "rgba(255,255,255,0.2)",
+                color: "var(--preloader-percent)",
                 letterSpacing: "0.05em",
               }}
             >

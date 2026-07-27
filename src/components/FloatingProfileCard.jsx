@@ -177,9 +177,9 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
         {/* Horizontal bar */}
         <div style={{
           width: 80, height: 10, borderRadius: 5,
-          background: 'linear-gradient(to bottom, rgba(192,193,255,0.35), rgba(99,102,241,0.20))',
-          border: '1px solid rgba(192,193,255,0.30)',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15)',
+          background: 'linear-gradient(to bottom, var(--border-soft), var(--glass-border))',
+          border: '1px solid var(--glass-border-top)',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 var(--border-faint)',
           position: 'relative',
         }}>
           {/* Left rivet */}
@@ -189,10 +189,10 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
         </div>
         {/* Hook */}
         <div style={{ width:20, height:14, display:'flex', alignItems:'center', justifyContent:'center' }}>
-          <span style={{ display:'block', width:18, height:10, border:'2px solid rgba(192,193,255,0.45)', borderBottom:'none', borderRadius:'9px 9px 0 0', boxShadow:'0 -2px 6px rgba(99,102,241,0.3)' }} />
+          <span style={{ display:'block', width:18, height:10, border:'2px solid var(--glass-border-top)', borderBottom:'none', borderRadius:'9px 9px 0 0', boxShadow:'0 -2px 6px rgba(99,102,241,0.2)' }} />
         </div>
         {/* Thread */}
-        <div style={{ width:2, height:28, background:'linear-gradient(to bottom, rgba(192,193,255,0.50), rgba(192,193,255,0.06))', borderRadius:1 }} />
+        <div style={{ width:2, height:28, background:'linear-gradient(to bottom, var(--glass-border-top), transparent)', borderRadius:1 }} />
       </div>
 
       {/* ── Card stack container ──────────────────────── */}
@@ -207,14 +207,14 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
           height: lerp(340, rect.height, progress),
           borderRadius,
           overflow:'hidden',
-          background:'linear-gradient(135deg, rgba(99,102,241,0.38) 0%, rgba(139,92,246,0.22) 50%, rgba(103,232,249,0.14) 100%)',
-          border:'1px solid rgba(192,193,255,0.20)',
+          background:'linear-gradient(135deg, rgba(99,102,241,0.28) 0%, rgba(139,92,246,0.15) 50%, rgba(103,232,249,0.10) 100%)',
+          border:'1px solid var(--glass-border-top)',
           backdropFilter:'blur(20px)',
           transform:`rotate(${lerp(-6, 0, progress)}deg) translate(${lerp(-6, 0, progress)}px, ${lerp(6, 0, progress)}px)`,
           zIndex:1,
           opacity: lerp(1, 0, progress),
         }}>
-          <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 80% 60% at 50% 15%, rgba(192,193,255,0.14), transparent 70%)' }} />
+          <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 80% 60% at 50% 15%, var(--glass-glow), transparent 70%)' }} />
         </div>
 
         {/* Mid card */}
@@ -226,9 +226,9 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
           height: lerp(340, rect.height, progress),
           borderRadius,
           overflow:'hidden',
-          background:'rgba(18,18,30,0.60)',
-          border:'1px solid rgba(255,255,255,0.10)',
-          borderTopColor:'rgba(255,255,255,0.18)',
+          background:'var(--glass-bg)',
+          border:'1px solid var(--glass-border)',
+          borderTopColor:'var(--glass-border-top)',
           backdropFilter:'blur(24px)',
           transform:`rotate(${lerp(-3, 0, progress)}deg) translate(${lerp(-3, 0, progress)}px, ${lerp(3, 0, progress)}px)`,
           zIndex:2,
@@ -241,16 +241,17 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
           inset:0,
           borderRadius,
           overflow:'hidden',
-          border:'1px solid rgba(255,255,255,0.13)',
-          borderTopColor:'rgba(255,255,255,0.24)',
-          boxShadow:`0 ${lerp(10, 20, progress)}px ${shadowBlur}px rgba(0,0,0,0.65), 0 3px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.10)`,
+          border:'1px solid var(--glass-border)',
+          borderTopColor:'var(--glass-border-top)',
+          boxShadow:`0 ${lerp(10, 20, progress)}px ${shadowBlur}px rgba(0,0,0,0.35), 0 3px 10px rgba(0,0,0,0.2), inset 0 1px 0 var(--border-faint)`,
           zIndex:3,
-          background:'#0a0a12',
+          background:'var(--surface-low)',
         }}>
           {/* Shimmer top edge */}
           <div style={{
             position:'absolute', top:0, left:0, right:0, height:1,
-            background:'linear-gradient(90deg, transparent, rgba(192,193,255,0.60) 40%, rgba(103,232,249,0.60) 60%, transparent)',
+            background:'linear-gradient(90deg, transparent, var(--primary) 40%, var(--sep-center) 60%, transparent)',
+            opacity: 0.6,
             zIndex:10,
           }} />
 
@@ -276,7 +277,8 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
           {/* Gradient overlay */}
           <div style={{
             position:'absolute', inset:0,
-            background:`linear-gradient(to top, rgba(10,10,18,${lerp(0.6, 0.3, progress)}) 0%, transparent 55%)`,
+            background:`linear-gradient(to top, var(--chip-bg) 0%, transparent 55%)`,
+            opacity: lerp(0.7, 0.45, progress),
             zIndex:4,
           }} />
 
@@ -285,13 +287,13 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
             position:'absolute', bottom:16, left:16,
             display:'inline-flex', alignItems:'center', gap:7,
             padding:'6px 14px', borderRadius:100,
-            background:'rgba(10,10,18,0.88)',
+            background:'var(--chip-bg)',
             border:'1px solid rgba(74,222,128,0.3)',
             backdropFilter:'blur(14px)',
             fontSize:12, fontWeight:500,
-            color:'rgba(255,255,255,0.85)',
+            color:'var(--chip-text)',
             whiteSpace:'nowrap',
-            boxShadow:'0 4px 20px rgba(0,0,0,0.4)',
+            boxShadow:'0 4px 20px rgba(0,0,0,0.15)',
             zIndex:5,
             opacity: Math.max(0, 1 - progress * 3),
             transform:`translateY(${lerp(0, 8, progress)}px)`,
@@ -312,18 +314,18 @@ export default function FloatingProfileCard({ heroAnchorRef, aboutAnchorRef }) {
           zIndex:10,
           display:'flex', alignItems:'center', gap:8,
           padding:'7px 14px', borderRadius:10,
-          background:'rgba(8,8,18,0.92)',
-          border:'1px solid rgba(255,255,255,0.10)',
-          borderTopColor:'rgba(255,255,255,0.20)',
+          background:'var(--chip-bg)',
+          border:'1px solid var(--glass-border)',
+          borderTopColor:'var(--glass-border-top)',
           backdropFilter:'blur(16px)',
           fontSize:12, fontWeight:600,
-          color:'rgba(255,255,255,0.88)',
-          boxShadow:'0 4px 20px rgba(0,0,0,0.55)',
+          color:'var(--on-surface)',
+          boxShadow:'0 4px 20px rgba(0,0,0,0.20)',
           whiteSpace:'nowrap',
           opacity: Math.max(0, 1 - progress * 3),
           transition:'none',
         }}>
-          <span style={{ display:'inline-block', width:3, height:16, borderRadius:2, background:'linear-gradient(to bottom, #c0c1ff, #6366f1)' }} />
+          <span style={{ display:'inline-block', width:3, height:16, borderRadius:2, background:'linear-gradient(to bottom, var(--primary), #6366f1)' }} />
           Buddhima Hewage
         </div>
       </div>

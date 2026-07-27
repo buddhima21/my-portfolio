@@ -32,14 +32,35 @@ const ROW_2 = ICONS.slice(10, 20);
 /* ── Tech Icon Card ──────────────────────────────────────────── */
 function TechCard({ name, src }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 w-[140px] h-[130px] rounded-[20px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] backdrop-blur-md transition-all duration-300 hover:bg-[rgba(255,255,255,0.06)] hover:-translate-y-2 hover:border-[rgba(255,255,255,0.15)] hover:shadow-[0_8px_30px_-10px_rgba(139,92,246,0.3)] shrink-0 group">
+    <div
+      className="flex flex-col items-center justify-center gap-3 w-[140px] h-[130px] rounded-[20px] shrink-0 group backdrop-blur-md transition-all duration-300"
+      style={{
+        background: 'var(--tech-card-bg)',
+        border: '1px solid var(--tech-card-border)',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = 'var(--tech-card-hover-bg)';
+        e.currentTarget.style.borderColor = 'var(--tech-card-hover-border)';
+        e.currentTarget.style.transform = 'translateY(-8px)';
+        e.currentTarget.style.boxShadow = '0 8px 30px -10px rgba(139,92,246,0.25)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = 'var(--tech-card-bg)';
+        e.currentTarget.style.borderColor = 'var(--tech-card-border)';
+        e.currentTarget.style.transform = '';
+        e.currentTarget.style.boxShadow = '';
+      }}
+    >
       <img
         src={src}
         alt={name}
-        className="w-12 h-12 object-contain filter transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)] group-hover:scale-110"
+        className="w-12 h-12 object-contain filter transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.35)] group-hover:scale-110"
         loading="lazy"
       />
-      <span className="text-[11px] font-mono text-white/50 tracking-[0.1em] uppercase transition-colors duration-300 group-hover:text-white/90">
+      <span
+        className="text-[11px] font-mono tracking-[0.1em] uppercase transition-colors duration-300"
+        style={{ color: 'var(--tech-text)' }}
+      >
         {name}
       </span>
     </div>
@@ -144,20 +165,20 @@ export default function TechStackSection() {
         {/* Header */}
         <div ref={headerRef} className="mb-16 text-center">
           <span
-            className="font-mono uppercase text-teal-400 tracking-[0.28em]"
-            style={{ fontSize: '11px', fontWeight: 500 }}
+            className="font-mono uppercase tracking-[0.28em]"
+            style={{ fontSize: '11px', fontWeight: 500, color: '#2dd4bf' }}
           >
             Capabilities
           </span>
           <h2
-            className="font-heading text-white font-semibold mt-3 leading-tight"
-            style={{ fontSize: 'clamp(30px, 4vw, 46px)', letterSpacing: '-0.02em' }}
+            className="font-heading font-semibold mt-3 leading-tight"
+            style={{ fontSize: 'clamp(30px, 4vw, 46px)', letterSpacing: '-0.02em', color: 'var(--tech-heading)' }}
           >
             Tech Stack
           </h2>
           <p
-            className="text-white/40 mt-4 max-w-md mx-auto"
-            style={{ fontSize: '15px', lineHeight: 1.8 }}
+            className="mt-4 max-w-md mx-auto"
+            style={{ fontSize: '15px', lineHeight: 1.8, color: 'var(--tech-desc)' }}
           >
             Languages, frameworks, and tools I work with across the full stack-from local development to cloud deployment.
           </p>
