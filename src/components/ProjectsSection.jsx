@@ -77,7 +77,6 @@ const PROJECTS = [
     ],
     imageAlt: 'RentEase — full-stack rental property management platform',
     sourceUrl: 'https://github.com/buddhima21/RentEase',
-    liveUrl: '#',
     accent: '#6366f1',
   },
   {
@@ -86,12 +85,33 @@ const PROJECTS = [
     emoji: '🏡',
     description:
       'A regression-based ML project to predict California house prices. Trained and compared Linear Regression and Gradient Boosting models, evaluated with MSE, RMSE, and R² metrics on the California Housing Dataset.',
+    details: (
+      <div className="space-y-4 text-on-surface-variant text-sm md:text-base leading-relaxed">
+        <p>
+          Built a predictive machine learning model to estimate California housing prices using structured data and regression techniques 🏠
+        </p>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 What I Did:</strong>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li>Engineered features and processed real-world data to improve model accuracy</li>
+            <li>Implemented and compared Linear Regression vs Gradient Boosting, analyzing performance trade-offs</li>
+            <li>Evaluated models using RMSE and R² Score to ensure reliable predictions</li>
+            <li>Utilized Python (Pandas, NumPy, Scikit-learn) for end-to-end development</li>
+          </ul>
+        </div>
+        <p className="italic mt-4 border-l-2 border-primary/50 pl-4 py-1 text-on-surface/80">
+          This project reflects hands-on experience in machine learning pipelines, regression modeling, and data-driven problem solving 🚀
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <span>📊 <strong>Dataset:</strong> California Housing Dataset</span>
+        </div>
+      </div>
+    ),
     tags: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Jupyter'],
     image:
       'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=900&auto=format&fit=crop',
     imageAlt: 'Aerial view of a California residential neighbourhood',
     sourceUrl: 'https://github.com/buddhima21/California-House-Price-Prediction',
-    liveUrl: '#',
     accent: '#06b6d4',
   },
   {
@@ -100,11 +120,36 @@ const PROJECTS = [
     emoji: '📱',
     description:
       'A full-stack mobile rental management system built with React Native and a MERN backend. Covers the full rental lifecycle — listings, bookings, digital agreements, wallet payments, maintenance requests, and push notifications.',
+    details: (
+      <div className="space-y-4 text-on-surface-variant text-sm md:text-base leading-relaxed">
+        <p>
+          RentEase is a full-stack rental management (MERN) mobile application developed using React Native, Node.js, Express, and MongoDB. The goal of this project was to make the rental process easier for tenants, property owners, and admins by bringing everything into one platform.
+        </p>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 Key Features:</strong>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li>✅ Property listings &amp; bookings</li>
+            <li>✅ JWT authentication &amp; role-based access</li>
+            <li>✅ Rental agreements</li>
+            <li>✅ Wallet &amp; payment management</li>
+            <li>✅ Maintenance requests</li>
+            <li>✅ Reviews &amp; ratings</li>
+            <li>✅ Notifications &amp; owner analytics</li>
+          </ul>
+        </div>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 Technologies Used:</strong>
+          <p className="mt-1">React Native, Node.js, Express, MongoDB, JWT Authentication</p>
+        </div>
+        <p className="italic mt-4 border-l-2 border-primary/50 pl-4 py-1 text-on-surface/80">
+          Working on this project helped us improve our skills in mobile app development, backend development, API integration, database management, and teamwork. It was a great experience building a real-world application from planning to implementation 🚀
+        </p>
+      </div>
+    ),
     tags: ['React Native', 'Expo', 'Node.js', 'Express.js', 'MongoDB'],
     image: renteaseAppImg,
     imageAlt: 'RentEase Mobile App — full-stack mobile rental management system',
     sourceUrl: 'https://github.com/buddhima21/RentEase-Mobile-App',
-    liveUrl: '#',
     accent: '#a78bfa',
   },
   {
@@ -113,11 +158,36 @@ const PROJECTS = [
     emoji: '🦷',
     description:
       'A full-stack web-based Dental Management System to digitize and streamline clinic operations. Provides a centralized platform for managing patient records, appointment scheduling, billing, and inventory tracking with role-based dashboards. Secured with JWT & Spring Security across 6 user roles.',
+    details: (
+      <div className="space-y-4 text-on-surface-variant text-sm md:text-base leading-relaxed">
+        <p>
+          Developed a full-stack web-based Dental Management System to digitize and streamline clinic operations. The system provides a centralized platform for managing patient records, appointment scheduling, billing, and inventory tracking with role-based dashboards 🚀
+        </p>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 My Contribution (Receptionist Role):</strong>
+          <p className="mt-1">
+            As the Receptionist stakeholder, I designed and implemented features to manage dentist availability, schedule appointments, send reminders, and perform full CRUD operations for patient bookings. This improved workflow efficiency and reduced manual scheduling errors.
+          </p>
+        </div>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 Security &amp; Access Control:</strong>
+          <p className="mt-1">
+            The system includes secure authentication and role-based access control using JWT and Spring Security, ensuring data privacy and integrity across multiple user roles: Admin, Dentist, Receptionist, Patient, Billing Assistant, and Inventory Manager.
+          </p>
+        </div>
+        <div className="mt-4">
+          <strong className="text-on-surface text-base">🔹 Technologies Used:</strong>
+          <p className="mt-1">Java, Spring Boot, Spring Security, JWT, MySQL, HTML, CSS, GitHub</p>
+        </div>
+        <p className="italic mt-4 border-l-2 border-primary/50 pl-4 py-1 text-on-surface/80">
+          This project helped me gain hands-on experience in full-stack development, authentication, and real-world system design 👨‍💻
+        </p>
+      </div>
+    ),
     tags: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'MySQL', 'HTML', 'CSS'],
     image: smileDentalImg,
     imageAlt: 'Smile Dental — web-based dental clinic management system',
     sourceUrl: 'https://github.com/buddhima21',
-    liveUrl: '#',
     accent: '#10b981',
   },
 ];
@@ -278,7 +348,7 @@ export default function ProjectsSection() {
 /* ─── Individual Glass Card ────────────────────────────────── */
 function ProjectCard({
   id, title, emoji, description, tags, image, imageAlt,
-  sourceUrl, liveUrl, accent, delay, cardRef, onClick
+  sourceUrl, accent, delay, cardRef, onClick
 }) {
   return (
     <article
@@ -517,31 +587,6 @@ function ProjectCard({
             Source
           </a>
 
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            aria-label={`View live demo for ${title}`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '11px',
-              fontFamily: 'JetBrains Mono, Fira Code, monospace',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              color: 'rgba(255,255,255,0.5)',
-              transition: 'color 0.2s ease',
-              textDecoration: 'none',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
-          >
-            <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>open_in_new</span>
-            Live
-          </a>
 
           {/* Arrow button — accent coloured */}
           <a
