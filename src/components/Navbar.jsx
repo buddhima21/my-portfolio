@@ -145,7 +145,7 @@ export default function Navbar() {
             <GitHubIcon />
           </a>
           <a
-            href="https://www.linkedin.com/in/buddhima-hewage"
+            href="https://www.linkedin.com/in/buddhima-hewage-4aab3a380/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-on-surface-variant hover:text-on-surface transition-colors duration-300"
